@@ -1258,7 +1258,37 @@ function renderResourceList(view) {
   });
 }
 
-function renderResource(view, slug) {
+/* A resource with a `share` address gets buttons to send it to a friend. */
+function shareHtml(r, nav) {
+  return `
+    <div class="share-card">
+      ${r.qr ? `<img src="${r.qr}" alt="QR code that opens ${r.share}" width="620" height="620">` : ''}
+      <p class="share-address">${r.share.replace(/^https?:\/\//, '')}</p>
+    </div>
+    <div class="share-buttons">
+      ${nav.share ? '<button type="button" class="btn-pill btn-pill--accent btn-wide" id="share-btn">Share with a friend</button>' : ''}
+      <button type="button" class="btn-pill btn-wide" id="copy-btn">Copy link</button>
+    </div>
+    <p class="share-status" id="share-status" role="status"></p>`;
+}
+
+function wireShare(view, r, nav) {
+  view.querySelector('#share-btn')?.addEventListener('click', () => {
+    // Closing the share menu without sending counts as an error; ignore it.
+    nav.share({ title: 'First 10 Days', text: 'Check out this 10-day Bible study:', url: r.share }).catch(() => {});
+  });
+  view.querySelector('#copy-btn').addEventListener('click', async () => {
+    const status = view.querySelector('#share-status');
+    try {
+      await nav.clipboard.writeText(r.share);
+      status.textContent = 'Link copied!';
+    } catch (e) {
+      status.textContent = `Couldn't copy it. The address is ${r.share}`;
+    }
+  });
+}
+
+function renderResource(view, slug, nav = navigator) {
   const r = RESOURCES.find(x => x.slug === slug);
   if (!r) { renderResourceList(view); return; }
 
@@ -1271,7 +1301,9 @@ function renderResource(view, slug) {
     </div>
     <div class="prose">${r.body}</div>
     ${r.pdf ? `<a class="pdf-link" href="${r.pdf}" target="_blank" rel="noopener">Open PDF Guide</a>` : ''}
+    ${r.share ? shareHtml(r, nav) : ''}
   `;
+  if (r.share) wireShare(view, r, nav);
 }
 
 /* ---------- Leader dashboard: student progress ----------

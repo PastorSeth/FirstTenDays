@@ -6,7 +6,7 @@
    caches get cleared out.
    ========================================================== */
 
-const CACHE_NAME = 'first-10-days-v40';
+const CACHE_NAME = 'first-10-days-v41';
 
 // The web font lives in its own cache, so bumping CACHE_NAME for an app
 // change doesn't throw away the font and make everyone download it again.
@@ -25,7 +25,8 @@ const APP_SHELL = [
   './motion.js',
   './app.js',
   './manifest.json',
-  './fonts/biro-script.otf'
+  './fonts/biro-script.otf',
+  './images/share-qr.svg'
 ];
 
 /* Where a request is going decides how it's handled: the app's own

@@ -2288,6 +2288,44 @@ html:not(.motion-on) .celebrate--play {
   text-decoration: none;
 }
 
+/* Share This App: a card to hold up for a friend to scan, with the address
+   under it, big enough to read off someone's phone. White behind the code,
+   so cameras pick it up easily. */
+.share-card {
+  max-width: 340px;
+  margin: 22px auto;
+  padding: 14px 14px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: #fff;
+  text-align: center;
+}
+
+.share-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.share-address {
+  margin: 0;
+  color: var(--vermilion);
+  font-size: 52px;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.share-buttons { display: grid; gap: 10px; }
+
+.share-status {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .install-section { margin-top: 32px; }
 
 .install-section .section-h { margin-top: 0; }

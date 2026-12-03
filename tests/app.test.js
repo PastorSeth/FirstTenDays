@@ -576,3 +576,22 @@ test('app: Other opens a box to fill in, and it all comes back next visit', () =
     });
   });
 });
+test('app: the Share This App page shares the link, or copies it', async () => {
+  const sent = [];
+  const nav = { share: async d => { sent.push(d); }, clipboard: { writeText: async t => { sent.push(t); } } };
+  const v = document.createElement('div');
+  renderResource(v, 'share-this-app', nav);
+  assertEqual(v.querySelector('.share-address').textContent, 'firstten.faith');
+  assertEqual(v.querySelector('.share-card img').getAttribute('src'), 'images/share-qr.svg');
+  v.querySelector('#share-btn').click();
+  v.querySelector('#copy-btn').click();
+  await new Promise(r => setTimeout(r, 0));
+  assertEqual(sent[0].url, 'https://firstten.faith');
+  assertEqual(sent[1], 'https://firstten.faith');
+  assertEqual(v.querySelector('#share-status').textContent, 'Link copied!');
+  renderResource(v, 'share-this-app', {});
+  assert(!v.querySelector('#share-btn'), 'no Share button where the browser cannot share');
+  v.querySelector('#copy-btn').click();
+  await new Promise(r => setTimeout(r, 0));
+  assertIncludes(v.querySelector('#share-status').textContent, 'firstten.faith');
+});

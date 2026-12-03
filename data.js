@@ -517,6 +517,13 @@ const RESOURCES = [
     body: "<p>Content coming soon.</p>"
   },
   {
+    slug: "share-this-app",
+    title: "Share This App",
+    body: "<p>Know someone who just started following Jesus? Send them First 10 Days. It's free, and it works on any phone.</p>",
+    share: "https://firstten.faith",
+    qr: "images/share-qr.svg"
+  },
+  {
     slug: "leader-dashboard",
     title: "Leader Dashboard",
     body: "<p>See who's completed which days.</p><p><a class=\"pdf-link\" href=\"#/progress\">View student progress</a></p>"
