@@ -507,26 +507,6 @@ const RESOURCES = [
     pdf: "resources/MAPS-GUIDE.pdf"
   },
   {
-    slug: "what-is-the-gospel",
-    title: "What is the Gospel?",
-    body: "<p>Content coming soon.</p>"
-  },
-  {
-    slug: "what-is-the-trinity",
-    title: "What is the Trinity?",
-    body: "<p>Content coming soon.</p>"
-  },
-  {
-    slug: "christianity-and-social-media",
-    title: "Christianity and Social Media",
-    body: "<p>Content coming soon.</p>"
-  },
-  {
-    slug: "gender-and-sexuality",
-    title: "Gender and Sexuality",
-    body: "<p>Content coming soon.</p>"
-  },
-  {
     slug: "bible-study-tools",
     title: "Bible Study Tools",
     body: "<p>Olive Tree Bible App</p><p>Bible Project App / YouTube videos</p>"

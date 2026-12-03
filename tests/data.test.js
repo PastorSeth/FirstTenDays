@@ -143,3 +143,6 @@ test('data: Day 5 asks what tempts you (tap the bubbles), why Jesus is better, h
   assertEqual(q[2].label, 'Remember, this Gospel isn\'t just for you. How confident do you feel to share this Gospel message to others?');
   assertEqual(q[3].label, 'What can you do this week to grow in your confidence of knowing the Gospel?');
 });
+test('data: Extra Resources lists just the pages in use', () => {
+  assertEqual(RESOURCES.map(r => r.slug), ['maps-bible-study-method', 'bible-study-tools', 'spiritual-disciplines', 'leader-dashboard']);
+});
